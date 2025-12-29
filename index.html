@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>영뀨패킹센터 | 포장·출고 대행 B2B</title>
+  <meta name="description" content="온라인 셀러를 위한 포장·출고 대행. 입고·검수·포장·택배출고·정산 리포트까지 원스톱." />
+  <style>
+    :root{
+      --bg:#ffffff; --text:#0f172a; --muted:#64748b; --line:#e2e8f0; --soft:#f8fafc;
+      --card:#ffffff; --shadow: 0 18px 50px rgba(15,23,42,.08);
+      --radius:18px; --max: 1120px; --btn:#0f172a; --btnText:#ffffff;
+      --accent:#0f172a;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", Arial, "Apple SD Gothic Neo", sans-serif;
+      color:var(--text); background:var(--bg); line-height:1.55;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--max); margin:0 auto; padding:0 18px}
+    .nav{
+      position:sticky; top:0; z-index:60;
+      background:rgba(248,250,252,.9);
+      border-bottom:1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+    .nav-inner{height:68px; display:flex; align-items:center; justify-content:space-between; gap:14px}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:900; letter-spacing:-.02em}
+    .logo{
+      width:34px; height:34px; border-radius:12px; border:1px solid var(--line);
+      background:#fff; display:grid; place-items:center; font-weight:900;
+      box-shadow: 0 10px 28px rgba(15,23,42,.08);
+    }
+    .menu{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+    .menu a{
+      font-size:14px; color:var(--muted);
+      padding:9px 10px; border-radius:12px;
+      border:1px solid transparent;
+    }
+    .menu a:hover{background:#fff; border-color:var(--line); color:var(--text)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:12px 14px; border-radius:14px; font-weight:800; font-size:14px;
+      border:1px solid var(--btn);
+      transition: transform .05s ease, opacity .15s ease;
+      user-select:none;
+    }
+    .btn:active{transform: translateY(1px)}
+    .btn-primary{background:var(--btn); color:var(--btnText)}
+    .btn-ghost{background:#fff; color:var(--btn); border-color:var(--line)}
+    .pill{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:6px 10px; border-radius:999px;
+      border:1px solid var(--line); background:#fff;
+      color:var(--muted); font-size:12px; font-weight:700;
+    }
+    .hero{
+      padding:64px 0 34px;
+      background:
+        radial-gradient(900px 280px at 10% 0%, rgba(15,23,42,.07), transparent 60%),
+        radial-gradient(900px 280px at 90% 0%, rgba(15,23,42,.05), transparent 60%);
+      border-bottom:1px solid var(--line);
+    }
+    .hero-grid{display:grid; gap:22px; grid-template-columns: 1.05fr .95fr; align-items:stretch}
+    h1{margin:0; font-size:44px; line-height:1.12; letter-spacing:-.03em}
+    .sub{color:var(--muted); margin:12px 0 0; font-size:15px}
+    .hero-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+    .hero-card{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background:#fff;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+      min-height: 300px;
+    }
+    .hero-media{
+      position:absolute; inset:0;
+      background:
+        linear-gradient(120deg, rgba(15,23,42,.08), rgba(15,23,42,.02)),
+        repeating-linear-gradient(135deg, rgba(15,23,42,.06) 0 12px, rgba(255,255,255,0) 12px 24px);
+    }
+    .hero-media::after{
+      content:"센터/작업대 사진 (추가하면 전환율 ↑)";
+      position:absolute; left:18px; top:18px;
+      color:var(--muted); font-size:13px; font-weight:700;
+      background: rgba(255,255,255,.75);
+      padding:8px 10px; border-radius:12px;
+      border:1px solid var(--line);
+    }
+
+    .section{padding:46px 0}
+    .section-head{display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:14px}
+    .section-title{font-size:26px; margin:0; letter-spacing:-.02em}
+    .section-desc{color:var(--muted); margin:0; font-size:14px}
+
+    .grid-3{display:grid; gap:14px; grid-template-columns: repeat(3,1fr)}
+    .grid-2{display:grid; gap:14px; grid-template-columns: repeat(2,1fr)}
+    .card{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background:var(--card);
+      box-shadow: 0 14px 36px rgba(15,23,42,.06);
+      padding:16px;
+    }
+    .card h3{margin:0 0 8px; font-size:16px; letter-spacing:-.01em}
+    .card p{margin:0; color:var(--muted); font-size:14px}
+    .icon{
+      width:42px; height:42px; border-radius:16px;
+      border:1px solid var(--line); background:var(--soft);
+      display:grid; place-items:center; font-weight:900;
+      margin-bottom:10px;
+    }
+    .soft{background:var(--soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+    .steps{display:grid; gap:10px}
+    .step{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:12px; border:1px solid var(--line);
+      border-radius: 16px; background: #fff;
+    }
+    .badge{
+      flex: 0 0 auto;
+      width:28px; height:28px; border-radius:10px;
+      background:var(--accent); color:#fff; display:grid; place-items:center;
+      font-weight:900; font-size:13px;
+    }
+    .step strong{display:block; font-size:14px}
+    .step span{display:block; color:var(--muted); font-size:13px; margin-top:2px}
+
+    .pricing{
+      display:grid; gap:14px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .price-card{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background:#fff;
+      box-shadow: var(--shadow);
+      padding:18px;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .price-card .tag{font-size:12px; color:var(--muted); font-weight:800}
+    .price-card .name{font-size:18px; font-weight:1000; letter-spacing:-.02em}
+    .price-card ul{margin:0; padding-left:18px; color:var(--muted); font-size:14px}
+    .price-card .note{color:var(--muted); font-size:13px}
+    .price-card .actions{margin-top:auto; display:flex; gap:10px; flex-wrap:wrap}
+
+    .cta-band{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background:#fff;
+      box-shadow: var(--shadow);
+      padding:22px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px; flex-wrap:wrap;
+    }
+    .cta-band strong{font-size:18px; letter-spacing:-.01em}
+    .faq{display:grid; gap:10px}
+    details{
+      border:1px solid var(--line); border-radius: 16px; background:#fff;
+      padding:12px 14px;
+    }
+    summary{cursor:pointer; font-weight:900}
+    details p{margin:8px 0 0; color:var(--muted); font-size:14px}
+
+    .form{
+      display:grid; gap:12px;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background:#fff;
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    label{font-size:13px; color:var(--muted); font-weight:800}
+    input, textarea, select{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      font: inherit;
+      outline:none;
+      background:#fff;
+    }
+    textarea{min-height:120px; resize:vertical}
+    .row{display:grid; gap:12px; grid-template-columns: 1fr 1fr}
+    .foot{
+      padding:26px 0;
+      color:var(--muted);
+      font-size:13px;
+      border-top:1px solid var(--line);
+      background:#fff;
+    }
+    .mini{font-size:12px; color:var(--muted)}
+    .hide-md{display:block}
+    @media (max-width: 980px){
+      h1{font-size:36px}
+      .hero-grid{grid-template-columns:1fr}
+      .hero-card{min-height: 240px}
+      .grid-3{grid-template-columns: 1fr}
+      .grid-2{grid-template-columns: 1fr}
+      .pricing{grid-template-columns: 1fr}
+      .menu{display:none}
+      .row{grid-template-columns: 1fr}
+    }
+    .sticky-cta{
+      position:fixed; left:12px; right:12px; bottom:12px; z-index:80;
+      display:none;
+      gap:10px;
+    }
+    .sticky-cta a{flex:1}
+    @media (max-width: 980px){
+      .sticky-cta{display:flex}
+      body{padding-bottom: 74px}
+    }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <div class="logo">Y</div>
+        <span>영뀨패킹센터</span>
+      </a>
+
+      <nav class="menu" aria-label="섹션 메뉴">
+        <a href="#services">서비스</a>
+        <a href="#process">프로세스</a>
+        <a href="#pricing">요금</a>
+        <a href="#cases">사례</a>
+        <a href="#faq">FAQ</a>
+        <a href="#quote">주문/견적 접수</a>
+      </nav>
+
+      <div class="cta">
+        <a class="btn btn-primary" href="#quote">견적 요청</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="pill">입고·검수 · 포장 · 택배출고 · 정산 리포트</span>
+          <h1>온라인 셀러를 위한<br/>포장·출고 대행 B2B</h1>
+          <p class="sub">
+            주문이 늘어도 운영이 흔들리지 않도록, <b>포장 라인과 출고를 대신</b>합니다.<br/>
+            소량(월 300건)부터 대량(5,000건+)까지 유연하게 대응합니다.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#quote">견적 요청하기</a>
+            <a class="btn btn-ghost" href="#services">서비스 보기</a>
+          </div>
+          <p class="mini" style="margin-top:12px">※ 본 사이트는 안내용이며, 실제 계약/요금은 상품 특성·물량·포장 난이도에 따라 협의됩니다.</p>
+        </div>
+
+        <div class="hero-card" aria-label="메인 이미지">
+          <div class="hero-media"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">서비스</h2>
+          <p class="section-desc">산지음 스타일의 “깔끔한 흐름” + 비셀러식 “기능 분리”로 구성했습니다.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">01</div>
+          <h3>표준 포장</h3>
+          <p>박스/완충재 규격화로 파손·클레임을 줄이고, 작업 속도를 올립니다.</p>
+        </div>
+        <div class="card">
+          <div class="icon">02</div>
+          <h3>커스텀 동봉/라벨</h3>
+          <p>감사카드, 샘플, 스티커/라벨, 합포장(옵션) 등 브랜드 경험을 유지합니다.</p>
+        </div>
+        <div class="card">
+          <div class="icon">03</div>
+          <h3>정산·리포트</h3>
+          <p>월 정산 + 출고/재고 리포트로 운영 현황을 투명하게 공유합니다.</p>
+        </div>
+      </div>
+
+      <div style="height:14px"></div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">04</div>
+          <h3>입고·검수</h3>
+          <p>수량/파손/유통기한/라벨 등 체크 포인트를 계약 시 정의해 표준화합니다.</p>
+        </div>
+        <div class="card">
+          <div class="icon">05</div>
+          <h3>당일 출고</h3>
+          <p>마감 시간 기준으로 당일 출고 가능 범위를 안내하고 SLA를 설정합니다.</p>
+        </div>
+        <div class="card">
+          <div class="icon">06</div>
+          <h3>반품/교환 처리</h3>
+          <p>반품 입고 확인, 재포장/폐기, 회수/교환 프로세스를 운영합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section soft" id="process">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">프로세스</h2>
+          <p class="section-desc">“처음 맡겨도 불안하지 않게” 단계별로 명확히 보여드립니다.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>운영 흐름</h3>
+          <div class="steps" style="margin-top:10px">
+            <div class="step"><div class="badge">1</div><div><strong>상담/견적</strong><span>물량·상품 규격·포장 난이도·출고 채널 확인</span></div></div>
+            <div class="step"><div class="badge">2</div><div><strong>셋업</strong><span>포장 표준(SOP), 자재, 동봉물, 마감시간, 리포트 항목 확정</span></div></div>
+            <div class="step"><div class="badge">3</div><div><strong>입고·검수</strong><span>입고 예약 → 수량/상태/라벨 체크 → 보관</span></div></div>
+            <div class="step"><div class="badge">4</div><div><strong>포장·출고</strong><span>주문 수집 → 피킹 → 포장 → 송장 → 택배 인계</span></div></div>
+            <div class="step"><div class="badge">5</div><div><strong>정산/리포트</strong><span>월 정산 + 출고/재고/클레임 리포트 제공</span></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>지원 채널 예시</h3>
+          <p>쿠팡, 스마트스토어, 자사몰, 오픈마켓 등(연동 범위는 협의)</p>
+          <div style="height:12px"></div>
+          <h3>자주 맡기는 품목</h3>
+          <p>식품(상온/냉장), 생활용품, 소형 잡화, 세트 상품, 구독형 구성 등</p>
+          <div style="height:12px"></div>
+          <h3>품질 관리(예시)</h3>
+          <ul style="margin:10px 0 0; padding-left:18px; color:var(--muted); font-size:14px">
+            <li>파손 방지 포장 규격 테스트</li>
+            <li>오배송 방지 2중 체크(피킹/검수)</li>
+            <li>동봉물 체크리스트 운영</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">요금(예시)</h2>
+          <p class="section-desc">실제 금액은 상품 특성/난이도/물량에 따라 협의합니다.</p>
+        </div>
+      </div>
+
+      <div class="pricing">
+        <div class="price-card">
+          <div class="tag">Starter</div>
+          <div class="name">월 300~1,000건</div>
+          <ul>
+            <li>표준 포장 + 출고</li>
+            <li>기본 자재(협의)</li>
+            <li>월 리포트</li>
+          </ul>
+          <div class="note">소량 셀러/단일 품목에 적합</div>
+          <div class="actions">
+            <a class="btn btn-primary" href="#quote">견적 요청</a>
+            <a class="btn btn-ghost" href="#faq">FAQ</a>
+          </div>
+        </div>
+
+        <div class="price-card">
+          <div class="tag">Growth</div>
+          <div class="name">월 1,000~5,000건</div>
+          <ul>
+            <li>커스텀 동봉/라벨(옵션)</li>
+            <li>다품목/세트 포장</li>
+            <li>주 1회 리포트(옵션)</li>
+          </ul>
+          <div class="note">성장 구간, 운영 최적화</div>
+          <div class="actions">
+            <a class="btn btn-primary" href="#quote">견적 요청</a>
+            <a class="btn btn-ghost" href="#process">프로세스</a>
+          </div>
+        </div>
+
+        <div class="price-card">
+          <div class="tag">Scale</div>
+          <div class="name">5,000건+</div>
+          <ul>
+            <li>전용 라인/전담 운영</li>
+            <li>SLA/마감시간 협의</li>
+            <li>전용 리포트/대시보드(옵션)</li>
+          </ul>
+          <div class="note">대량 출고·캠페인 대응</div>
+          <div class="actions">
+            <a class="btn btn-primary" href="#quote">견적 요청</a>
+            <a class="btn btn-ghost" href="#cases">사례</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section class="section soft" id="cases">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">적합한 고객(예시)</h2>
+          <p class="section-desc">“어떤 상황에서 맡기면 효과가 큰지”를 간단히 보여드립니다.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>주문이 늘어 작업이 밀림</h3>
+          <p>피크 시즌에 야근/실수가 늘어나면, 출고 품질이 곧 매출에 영향을 줍니다.</p>
+        </div>
+        <div class="card">
+          <h3>클레임(파손/오배송)이 많음</h3>
+          <p>포장 표준과 2중 체크로 반복 클레임을 줄이는 구조를 만듭니다.</p>
+        </div>
+        <div class="card">
+          <h3>브랜딩 동봉물 유지</h3>
+          <p>감사카드/샘플/스티커 등 브랜드 경험을 유지하면서 외주화합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">FAQ</h2>
+          <p class="section-desc">자주 묻는 질문을 먼저 정리했습니다.</p>
+        </div>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>최소 물량(최소 계약 조건)이 있나요?</summary>
+          <p>월 출고 건수/상품 특성에 따라 협의합니다. 소량(월 300건)도 가능하도록 구성할 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>포장 자재(박스/완충재)는 누가 준비하나요?</summary>
+          <p>고객사 제공 또는 센터에서 대행 구매(협의) 모두 가능합니다. 표준화가 핵심이라 자재 규격을 함께 정합니다.</p>
+        </details>
+        <details>
+          <summary>동봉물(감사카드/샘플/쿠폰)도 넣어주나요?</summary>
+          <p>가능합니다. 동봉물 종류/개수/체크 방식(SOP)을 계약 시 확정합니다.</p>
+        </details>
+        <details>
+          <summary>당일 출고는 어느 정도까지 가능한가요?</summary>
+          <p>마감 시간/택배사 인계 시간/물량에 따라 SLA를 협의합니다. 운영 안정성을 위해 기준을 명확히 정합니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="section soft" id="quote">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">주문/견적 접수</h2>
+          <p class="section-desc">아래 정보를 보내주시면 접수 완료되며, 확인 후 연락드립니다.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <form class="form" id="quoteForm" action="https://formsubmit.co/jyg3516@naver.com" method="POST">
+          <input type="hidden" name="_subject" value="[영뀨패킹센터] 견적/주문 접수" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="true" />
+          <input type="hidden" name="_next" value="#thanks" />
+
+          <div class="row">
+            <div>
+              <label for="company">회사/브랜드명</label>
+              <input id="company" name="company" placeholder="예) OO스토어" />
+            </div>
+            <div>
+              <label for="name">담당자명</label>
+              <input id="name" name="name" placeholder="예) 홍길동" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="phone">연락처</label>
+              <input id="phone" name="phone" placeholder="예) 010-2870-4404" />
+            </div>
+            <div>
+              <label for="volume">월 출고 건수</label>
+              <select id="volume" name="volume">
+                <option value="">선택</option>
+                <option>300~1,000건</option>
+                <option>1,000~5,000건</option>
+                <option>5,000건+</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="channels">출고 채널</label>
+              <input id="channels" name="channels" placeholder="예) 쿠팡, 스마트스토어" />
+            </div>
+            <div>
+              <label for="goods">상품 유형</label>
+              <input id="goods" name="goods" placeholder="예) 상온 식품 / 생활용품" />
+            </div>
+          </div>
+
+          <div>
+            <label for="note">추가 요청(규격/동봉물/보관 조건 등)</label>
+            <textarea id="note" name="note" placeholder="예) 가로×세로×높이, 평균 중량, 동봉물 유무, 냉장 여부, 합포장 여부 등"></textarea>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <button class="btn btn-primary" type="submit">접수 보내기</button>
+            <a class="btn btn-ghost" href="#process">프로세스 보기</a>
+          </div>
+
+          <p class="mini">※ 제출 버튼을 누르면 이메일 앱이 열리며, 내용이 자동으로 작성됩니다.</p>
+        </form>
+
+        <div class="card">
+          <h3>연락 방법</h3>
+          <p>아래 정보는 편하게 바꿔서 사용하시면 됩니다.</p>
+          <div style="height:12px"></div>
+          <p><b>이메일</b>: <span class="mini">jyg3516@naver.com</span></p>
+          <p><b>카카오채널</b>: <span class="mini">링크 추가 예정</span></p>
+          <p><b>전화</b>: <span class="mini">010-2870-4404</span></p>
+          <div style="height:14px"></div>
+          <div class="cta-band">
+            <div>
+              <strong>10분 상담으로도 견적 방향이 잡힙니다.</strong>
+              <div class="section-desc">물량·상품 규격만 알려주셔도 됩니다.</div>
+            </div>
+            <a class="btn btn-primary" href="#quote">견적 요청</a>
+          </div>
+          <div style="height:10px"></div>
+          <p class="mini">※ 실제 운영 가능 범위(보관/냉장/위험물 등)는 사전 협의가 필요합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- THANKS -->
+  <section class="section" id="thanks">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <strong>접수가 완료되었습니다.</strong>
+          <div class="section-desc">담당자가 확인 후 연락드리겠습니다. 급하시면 010-2870-4404로 전화 주세요.</div>
+        </div>
+        <a class="btn btn-primary" href="#top">처음으로</a>
+      </div>
+      <p class="mini" style="margin-top:10px">※ 처음 1회는 FormSubmit 측에서 확인 메일이 갈 수 있습니다(스팸함 포함 확인). 확인 후부터 정상 수신됩니다.</p>
+    </div>
+  </section>
+
+
+  <footer class="foot">
+    <div class="container">
+      <div>© <span id="year"></span> 영뀨패킹센터. All rights reserved.</div>
+      <div style="margin-top:6px">사업자 정보/주소/약관/개인정보처리방침 링크는 필요 시 추가 가능합니다.</div>
+    </div>
+  </footer>
+
+  <div class="sticky-cta" aria-label="모바일 하단 고정 버튼">
+    <a class="btn btn-primary" href="#quote">견적 요청</a>
+    <a class="btn btn-ghost" href="#services">서비스</a>
+  </div>
+</main>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
